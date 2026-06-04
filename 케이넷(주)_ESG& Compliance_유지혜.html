@@ -1,0 +1,416 @@
+
+<h2 class="sr-only">Yu Jihye ESG & Global Compliance Portfolio</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.wrap{padding:0 0.5rem;font-family:var(--font-sans);}
+.lang-bar{display:flex;justify-content:flex-end;margin-bottom:1.5rem;}
+.lang-btn{display:inline-flex;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);overflow:hidden;}
+.lang-btn button{padding:5px 16px;font-size:12px;font-weight:500;background:transparent;border:none;cursor:pointer;color:var(--color-text-secondary);}
+.lang-btn button.on{background:var(--color-text-primary);color:var(--color-background-primary);}
+.hero{padding:0 0 2rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:2rem;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:4px 12px;font-size:12px;color:var(--color-text-secondary);margin-bottom:1rem;}
+.hero h1{font-size:24px;font-weight:500;color:var(--color-text-primary);line-height:1.3;margin-bottom:0.5rem;}
+.hero-sub{font-size:13px;color:var(--color-text-secondary);line-height:1.6;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:2.5rem;}
+.kpi-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.9rem;text-align:center;}
+.kpi-num{font-size:20px;font-weight:500;line-height:1.2;}
+.kpi-label{font-size:11px;color:var(--color-text-secondary);margin-top:4px;line-height:1.4;}
+.sec-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem;}
+.hint{display:flex;align-items:center;gap:6px;background:#E1F5EE;border-radius:var(--border-radius-md);padding:7px 12px;margin-bottom:1rem;font-size:12px;color:#085041;}
+.plist{display:flex;flex-direction:column;gap:10px;margin-bottom:2.5rem;}
+.pcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.1rem 1.25rem;cursor:pointer;}
+.pcard:hover{border-color:var(--color-border-secondary);}
+.pcard.open{border:1.5px solid #0F6E56;}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.pleft{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0;}
+.picon{width:34px;height:34px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.ig{background:#E1F5EE;color:#0F6E56;}
+.ib{background:#E6F1FB;color:#185FA5;}
+.ia{background:#FAEEDA;color:#854F0B;}
+.ip{background:#EEEDFE;color:#534AB7;}
+.it{background:#E1F5EE;color:#085041;}
+.ptitle{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.psub{font-size:12px;color:var(--color-text-secondary);line-height:1.5;}
+.pright{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.badge{font-size:11px;padding:3px 9px;border-radius:var(--border-radius-md);font-weight:500;white-space:nowrap;}
+.bg{background:#E1F5EE;color:#0F6E56;}
+.bb{background:#E6F1FB;color:#185FA5;}
+.ba{background:#FAEEDA;color:#854F0B;}
+.bp{background:#EEEDFE;color:#534AB7;}
+.chev{font-size:14px;color:var(--color-text-tertiary);transition:transform 0.2s;display:inline-block;}
+.pcard.open .chev{transform:rotate(180deg);}
+.detail{display:none;margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--color-border-tertiary);}
+.pcard.open .detail{display:block;}
+.drow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.dbox{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem;}
+.dlabel{font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px;font-weight:500;}
+.dval{font-size:12px;color:var(--color-text-primary);line-height:1.5;}
+.dval.hl{color:#0F6E56;font-weight:500;}
+.steps{display:flex;flex-direction:column;gap:7px;}
+.step{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--color-text-secondary);line-height:1.5;}
+.dot{width:6px;height:6px;border-radius:50%;background:#0F6E56;margin-top:5px;flex-shrink:0;}
+/* 역량 — 태그 나열 */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:2.5rem;}
+.scard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;}
+.shead{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.stitle{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:11px;padding:4px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);background:var(--color-background-secondary);}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin-bottom:2.5rem;}
+.cpill{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.6rem 0.9rem;display:flex;align-items:center;gap:8px;}
+.cdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.ctxt{font-size:12px;color:var(--color-text-primary);line-height:1.4;}
+.cyear{font-size:11px;color:var(--color-text-tertiary);}
+.ebox{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:2rem;display:flex;align-items:flex-start;gap:12px;}
+.div{height:0.5px;background:var(--color-border-tertiary);margin:0 0 2rem;}
+.foot{border-top:0.5px solid var(--color-border-tertiary);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.fname{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.fmeta{font-size:12px;color:var(--color-text-secondary);}
+.ftag{font-size:11px;padding:3px 10px;background:#E1F5EE;color:#0F6E56;border-radius:var(--border-radius-md);font-weight:500;}
+</style>
+
+<div class="wrap">
+  <div class="lang-bar">
+    <div class="lang-btn">
+      <button class="on" onclick="setLang('ko')">한국어</button>
+      <button onclick="setLang('en')">English</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-tag"><i class="ti ti-leaf" aria-hidden="true"></i> <span id="tag"></span></div>
+    <h1 id="hero-name"></h1>
+    <p class="hero-sub" id="hero-sub"></p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-num" style="color:#0F6E56;">2,460</div><div class="kpi-label" id="k1"></div></div>
+    <div class="kpi-card"><div class="kpi-num" style="color:#0F6E56;">531</div><div class="kpi-label" id="k2"></div></div>
+    <div class="kpi-card"><div class="kpi-num" style="color:#185FA5;">50%</div><div class="kpi-label" id="k3"></div></div>
+    <div class="kpi-card"><div class="kpi-num" style="color:#854F0B;">7</div><div class="kpi-label" id="k4"></div></div>
+  </div>
+
+  <p class="sec-title" id="sec-proj"></p>
+  <div class="hint"><i class="ti ti-hand-click" aria-hidden="true"></i><span id="hint-txt"></span></div>
+
+  <div class="plist">
+    <div class="pcard" onclick="toggle(this)">
+      <div class="phead">
+        <div class="pleft"><div class="picon ig"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+          <div><div class="ptitle" id="p1t"></div><div class="psub" id="p1s"></div></div></div>
+        <div class="pright"><span class="badge bg" id="p1b"></span><i class="ti ti-chevron-down chev" aria-hidden="true"></i></div>
+      </div>
+      <div class="detail">
+        <div class="drow">
+          <div class="dbox"><div class="dlabel" id="lbl-sit1"></div><div class="dval" id="p1sit"></div></div>
+          <div class="dbox"><div class="dlabel" id="lbl-res1"></div><div class="dval hl" id="p1res"></div></div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="dot"></div><span id="p1a1"></span></div>
+          <div class="step"><div class="dot"></div><span id="p1a2"></span></div>
+          <div class="step"><div class="dot"></div><span id="p1a3"></span></div>
+          <div class="step"><div class="dot"></div><span id="p1a4"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" onclick="toggle(this)">
+      <div class="phead">
+        <div class="pleft"><div class="picon ia"><i class="ti ti-flame" aria-hidden="true"></i></div>
+          <div><div class="ptitle" id="p2t"></div><div class="psub" id="p2s"></div></div></div>
+        <div class="pright"><span class="badge ba" id="p2b"></span><i class="ti ti-chevron-down chev" aria-hidden="true"></i></div>
+      </div>
+      <div class="detail">
+        <div class="drow">
+          <div class="dbox"><div class="dlabel" id="lbl-sit2"></div><div class="dval" id="p2sit"></div></div>
+          <div class="dbox"><div class="dlabel" id="lbl-res2"></div><div class="dval hl" id="p2res"></div></div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="dot"></div><span id="p2a1"></span></div>
+          <div class="step"><div class="dot"></div><span id="p2a2"></span></div>
+          <div class="step"><div class="dot"></div><span id="p2a3"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" onclick="toggle(this)">
+      <div class="phead">
+        <div class="pleft"><div class="picon ib"><i class="ti ti-cloud-upload" aria-hidden="true"></i></div>
+          <div><div class="ptitle" id="p3t"></div><div class="psub" id="p3s"></div></div></div>
+        <div class="pright"><span class="badge bb" id="p3b"></span><i class="ti ti-chevron-down chev" aria-hidden="true"></i></div>
+      </div>
+      <div class="detail">
+        <div class="drow">
+          <div class="dbox"><div class="dlabel" id="lbl-sit3"></div><div class="dval" id="p3sit"></div></div>
+          <div class="dbox"><div class="dlabel" id="lbl-res3"></div><div class="dval hl" id="p3res"></div></div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="dot"></div><span id="p3a1"></span></div>
+          <div class="step"><div class="dot"></div><span id="p3a2"></span></div>
+          <div class="step"><div class="dot"></div><span id="p3a3"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" onclick="toggle(this)">
+      <div class="phead">
+        <div class="pleft"><div class="picon ip"><i class="ti ti-world" aria-hidden="true"></i></div>
+          <div><div class="ptitle" id="p4t"></div><div class="psub" id="p4s"></div></div></div>
+        <div class="pright"><span class="badge bp" id="p4b"></span><i class="ti ti-chevron-down chev" aria-hidden="true"></i></div>
+      </div>
+      <div class="detail">
+        <div class="drow">
+          <div class="dbox"><div class="dlabel" id="p4l1"></div><div class="dval" id="p4d1"></div></div>
+          <div class="dbox"><div class="dlabel" id="p4l2"></div><div class="dval hl" id="p4d2"></div></div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="dot"></div><span id="p4a1"></span></div>
+          <div class="step"><div class="dot"></div><span id="p4a2"></span></div>
+          <div class="step"><div class="dot"></div><span id="p4a3"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" onclick="toggle(this)">
+      <div class="phead">
+        <div class="pleft"><div class="picon it"><i class="ti ti-award" aria-hidden="true"></i></div>
+          <div><div class="ptitle" id="p5t"></div><div class="psub" id="p5s"></div></div></div>
+        <div class="pright"><span class="badge bg" id="p5b"></span><i class="ti ti-chevron-down chev" aria-hidden="true"></i></div>
+      </div>
+      <div class="detail">
+        <div class="drow">
+          <div class="dbox"><div class="dlabel" id="p5l1"></div><div class="dval" id="p5d1"></div></div>
+          <div class="dbox"><div class="dlabel" id="p5l2"></div><div class="dval hl" id="p5d2"></div></div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="dot"></div><span id="p5a1"></span></div>
+          <div class="step"><div class="dot"></div><span id="p5a2"></span></div>
+          <div class="step"><div class="dot"></div><span id="p5a3"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <p class="sec-title" id="sec-skill"></p>
+  <div class="sgrid">
+    <div class="scard">
+      <div class="shead"><i class="ti ti-chart-dots" style="font-size:18px;color:#0F6E56;" aria-hidden="true"></i><span class="stitle" id="sk1h"></span></div>
+      <div class="tags" id="sk1-tags"></div>
+    </div>
+    <div class="scard">
+      <div class="shead"><i class="ti ti-world-check" style="font-size:18px;color:#185FA5;" aria-hidden="true"></i><span class="stitle" id="sk2h"></span></div>
+      <div class="tags" id="sk2-tags"></div>
+    </div>
+    <div class="scard">
+      <div class="shead"><i class="ti ti-file-certificate" style="font-size:18px;color:#534AB7;" aria-hidden="true"></i><span class="stitle" id="sk3h"></span></div>
+      <div class="tags" id="sk3-tags"></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <p class="sec-title" id="sec-cert"></p>
+  <div class="cgrid">
+    <div class="cpill"><div class="cdot" style="background:#0F6E56;"></div><div><div class="ctxt" id="c1"></div><div class="cyear">2024</div></div></div>
+    <div class="cpill"><div class="cdot" style="background:#0F6E56;"></div><div><div class="ctxt" id="c2"></div><div class="cyear">2023</div></div></div>
+    <div class="cpill"><div class="cdot" style="background:#0F6E56;"></div><div><div class="ctxt" id="c3"></div><div class="cyear">2023</div></div></div>
+    <div class="cpill"><div class="cdot" style="background:#0F6E56;"></div><div><div class="ctxt" id="c4"></div><div class="cyear">2022</div></div></div>
+    <div class="cpill"><div class="cdot" style="background:#534AB7;"></div><div><div class="ctxt" id="c5"></div><div class="cyear">2023</div></div></div>
+    <div class="cpill"><div class="cdot" style="background:#534AB7;"></div><div><div class="ctxt" id="c6"></div><div class="cyear">2023</div></div></div>
+    <div class="cpill"><div class="cdot" style="background:#534AB7;"></div><div><div class="ctxt" id="c7"></div><div class="cyear">2023</div></div></div>
+    <div class="cpill"><div class="cdot" style="background:#185FA5;"></div><div><div class="ctxt" id="c8"></div><div class="cyear">2023</div></div></div>
+  </div>
+
+  <div class="div"></div>
+  <p class="sec-title" id="sec-edu"></p>
+  <div class="ebox">
+    <i class="ti ti-school" style="font-size:20px;color:#0F6E56;margin-top:2px;" aria-hidden="true"></i>
+    <div>
+      <div style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;" id="edu-title"></div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;" id="edu-desc"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <div class="fname" id="foot-name"></div>
+      <div class="fmeta" id="foot-meta"></div>
+    </div>
+    <span class="ftag" id="foot-tag"></span>
+  </div>
+</div>
+
+<script>
+var T = {
+  ko:{
+    tag:'케이넷(주) ESG & Global Compliance Manager 지원',
+    heroName:'유지혜 (Yu Jihye) &nbsp;<span style="color:#0F6E56;">ESG & Compliance</span>',
+    heroSub:'씨에스윈드 Compliance & ESG 인턴 (2024.04 – 2024.12) · 글로벌 7개 법인 온실가스 관리 · EU 규제 대응 실무',
+    k1:'tCO₂ 감축 실적\n검증 오류 정정 확보', k2:'tCO₂ 감축 분석\n연료 전환 기회 발굴',
+    k3:'데이터 수집\n리드타임 단축', k4:'글로벌 법인\nESG 데이터 통합 관리',
+    secProj:'주요 프로젝트', hint:'각 카드를 클릭하면 상황·실행·결과(STAR) 상세 내용을 확인할 수 있습니다.',
+    lblSit:'상황 (Situation)', lblRes:'결과 (Result)',
+    p1t:'검증 오류 정정 — 2,460 tCO₂ 감축 실적 확보',
+    p1s:'미국 법인 태양광 상계 구조 분석 → 제3자 검증 공식 반영', p1b:'핵심 성과',
+    p1sit:'태양광 설비 가동 후에도 배출량 감소 없는 미국 법인 데이터 이상치 발견',
+    p1res:'2,460 tCO₂ 감축 실적 제3자 검증 공식 인정 / 탄소비용 절감 효과 창출',
+    p1a1:'현지 전력사와 9회 영문 질의응답으로 미국 Net Metering 상계 구조 규명',
+    p1a2:'한국·미국·베트남·중국 전력 계통 차이 도식화 → 본사·현지 간 정보 격차 해소',
+    p1a3:'15시간 시차 고려한 메일 예약 전송으로 피드백 회신 속도 30% 이상 향상',
+    p1a4:'검증 심사원으로부터 2,460 tCO₂ 감축량 공식 인정 및 I-REC 기회비용 산출',
+    p2t:'연료 전환 감축 기회 발굴 — 531 tCO₂ · 연료비 42% 절감',
+    p2s:'NG/LPG 전환 효과 분석 → 전사 온실가스 감축 방안 보고', p2b:'비용 절감',
+    p2sit:'유틸리티 데이터 분석 중 법인 간 연료 사용 패턴 차이에서 감축 기회 식별',
+    p2res:'531 tCO₂ 감축 분석 + 연료비 42% 절감 방안 전사 보고 채택',
+    p2a1:'법인별 월간 LPG·NG 사용량 데이터 수집 및 배출계수 비교 분석',
+    p2a2:'연료 전환 시나리오별 온실가스 감축량 및 비용 절감 효과 산정',
+    p2a3:'전사 탄소중립 로드맵 연계 보고 자료 작성 및 경영진 보고',
+    p3t:'데이터 수집 프로세스 효율화 — 리드타임 50% 단축',
+    p3s:'클라우드 기반 취합 시스템 구축 → 해외 7개 법인 표준화', p3b:'프로세스 개선',
+    p3sit:'법인별 상이한 데이터 제출 방식으로 취합 오류 및 지연 반복 발생',
+    p3res:'데이터 취합 리드타임 50% 단축 / 폐기물 데이터 편차율 0% 달성',
+    p3a1:'해외 법인 데이터 수집 기준 수립 및 제출 양식 표준화',
+    p3a2:'클라우드 기반 온라인 취합 시스템으로 자료 요청·수집 방식 전환',
+    p3a3:'7개 법인 폐기물 관리 체계 표준화로 수집 시간 30% 추가 단축',
+    p4t:'EcoVadis · CBAM · 글로벌 고객사 대응',
+    p4s:'EU 환경규제 실무 · SGRE·Vestas 설문 응답 · CBAM 영향평가', p4b:'글로벌 규제',
+    p4l1:'EcoVadis 대응', p4d1:'환경지표 Factbook 작성, ESG KPI 구성, 정책집 편집 및 홈페이지 업데이트',
+    p4l2:'CBAM 대응', p4d2:'CBAM 배출량 산정 · 공식 템플릿 작성 · 법인별 영향평가 수행',
+    p4a1:'SGRE Suppliers+ · Vestas Marketsite 고객사 기후변화 설문 영문 응답',
+    p4a2:'RE100 목표 달성 방안 제시 및 I-REC 구매 프로세스 관리·보고',
+    p4a3:'CSRD 조사 및 대응 방향 내부 발표 수행',
+    p5t:'ISO 9001 · 14001 · 45001 심사원 · ESG 평가 대응',
+    p5s:'KCGS · Sustinvest 평가 대응 · ISO 3종 심사원(보) 보유', p5b:'인증 · 평가',
+    p5l1:'ISO 시스템', p5d1:'품질(9001) · 환경(14001) · 안전보건(45001) 심사원(보) 3종 동시 보유',
+    p5l2:'ESG 평가 대응', p5d2:'KCGS · EcoVadis · Sustinvest 3개 기관 동시 대응 실무 경험',
+    p5a1:'EHS 데이터 수집 및 환경지표 검증 보조',
+    p5a2:'ISO 심사원 자격 기반 내부 감사 시각으로 데이터 정합성 점검',
+    p5a3:'ESG 통합 IT 플랫폼 구축 지원 (현업 요구사항 정의 · 이상치 알림 로직 제안)',
+    secSkill:'보유 역량',
+    sk1h:'ESG 데이터 관리',
+    sk1tags:['온실가스 배출량 산정 (Scope 1,2,3)','제3자 검증 대응','ESG 평가 대응','탄소중립 리포트 작성','LCA (SimaPro 사용 경험)'],
+    sk2h:'글로벌 규제 대응',
+    sk2tags:['EcoVadis 대응','CBAM 배출량 산정','RE100 · I-REC','CSRD 조사','영문 커뮤니케이션','고객사 Audit 대응'],
+    sk3h:'자격 · 도구',
+    sk3tags:['환경기사 4종','온실가스관리기사','ISO 9001/14001/45001 심사원(보)','컴퓨터활용능력 1급','MS Office (Excel)'],
+    secCert:'주요 자격증',
+    c1:'온실가스관리기사', c2:'대기환경기사', c3:'수질환경기사', c4:'토양환경기사',
+    c5:'ISO 9001 심사원(보)', c6:'ISO 14001 심사원(보)', c7:'ISO 45001 심사원(보)', c8:'컴퓨터활용능력 1급',
+    secEdu:'교육 이수',
+    eduTitle:'온실가스관리 전문인력 양성과정 (우수상)',
+    eduDesc:'한국환경공단 · 600시간 · 2024.03 – 2024.07 · 배출권거래제 · 국제협상 · 배출량 산정·검증 · 감축·적응 실무 전 과정 이수',
+    footName:'Yu Jihye · 유지혜 · 柳智惠',
+    footMeta:'연세대학교 환경공학 · TOEIC Speaking AL(160)', footTag:'케이넷(주) 지원용'
+  },
+  en:{
+    tag:'Application — ESG & Global Compliance Manager, Knet Co., Ltd.',
+    heroName:'Yu Jihye &nbsp;<span style="color:#0F6E56;">ESG & Compliance</span>',
+    heroSub:'CS Wind — Compliance & ESG Intern (Apr–Dec 2024) · GHG management across 7 global subsidiaries · EU regulatory compliance',
+    k1:'tCO₂ reduction\nsecured via verification fix', k2:'tCO₂ reduction\nvia fuel switch analysis',
+    k3:'data collection\nlead-time reduction', k4:'global subsidiaries\nESG data integrated',
+    secProj:'Key Projects', hint:'Click each card to expand situation, action & result details (STAR method).',
+    lblSit:'Situation', lblRes:'Result',
+    p1t:'Verification Error Correction — 2,460 tCO₂ Reduction Secured',
+    p1s:'US subsidiary Net Metering analysis → officially recognized in 3rd-party verification', p1b:'Key Achievement',
+    p1sit:'Identified data anomaly: US subsidiary showed no emission decrease despite solar installation',
+    p1res:'2,460 tCO₂ reduction officially recognized in 3rd-party verification / carbon cost savings realized',
+    p1a1:'Conducted 9 rounds of English Q&A with local utility to clarify US Net Metering structure',
+    p1a2:'Visualized grid structure differences (Korea, US, Vietnam, China) to bridge HQ–subsidiary gap',
+    p1a3:'Scheduled emails across 15-hour time difference, improving feedback turnaround by 30%+',
+    p1a4:'Achieved official recognition of 2,460 tCO₂ from verifier; calculated I-REC opportunity cost',
+    p2t:'Fuel Switch Opportunity — 531 tCO₂ & 42% Fuel Cost Savings',
+    p2s:'NG/LPG conversion analysis → company-wide GHG reduction proposal adopted', p2b:'Cost Reduction',
+    p2sit:'Identified reduction opportunity while analyzing cross-subsidiary fuel usage patterns',
+    p2res:'531 tCO₂ reduction analysis + 42% fuel cost savings proposal adopted company-wide',
+    p2a1:'Collected monthly LPG/NG usage data per subsidiary; compared emission factors',
+    p2a2:'Calculated GHG reduction and cost savings for each fuel-switch scenario',
+    p2a3:'Prepared management report linking findings to company-wide carbon neutrality roadmap',
+    p3t:'Data Collection Efficiency — 50% Lead-time Reduction',
+    p3s:'Cloud-based collection system built → standardized across 7 global subsidiaries', p3b:'Process Improvement',
+    p3sit:'Inconsistent data submission formats across subsidiaries caused repeated errors and delays',
+    p3res:'50% reduction in data collection lead-time / waste data variance rate reduced to 0%',
+    p3a1:'Established data collection standards and standardized submission templates',
+    p3a2:'Transitioned data request and collection to a cloud-based online system',
+    p3a3:'Standardized waste management across 7 subsidiaries; cut collection time by additional 30%',
+    p4t:'EcoVadis · CBAM · Global Customer Compliance',
+    p4s:'EU environmental regulation · SGRE & Vestas questionnaires · CBAM impact assessment', p4b:'Global Regulation',
+    p4l1:'EcoVadis Response', p4d1:'Prepared environmental indicator Factbook, configured ESG KPIs, edited policies and updated website',
+    p4l2:'CBAM Response', p4d2:'Calculated CBAM emissions, completed official templates, conducted per-subsidiary impact assessment',
+    p4a1:'Responded in English to SGRE Suppliers+ and Vestas Marketsite climate change questionnaires',
+    p4a2:'Proposed RE100 achievement strategies and managed I-REC procurement process and reporting',
+    p4a3:'Researched CSRD requirements and delivered internal presentation on compliance direction',
+    p5t:'ISO 9001 · 14001 · 45001 Auditor · ESG Assessment Response',
+    p5s:'KCGS & Sustinvest assessment response · ISO triple provisional auditor', p5b:'Cert & Audit',
+    p5l1:'ISO System', p5d1:'Holds all 3 provisional auditor qualifications: Quality (9001), Environment (14001), OHS (45001)',
+    p5l2:'ESG Assessment', p5d2:'Hands-on experience responding to 3 ESG rating agencies: KCGS, EcoVadis, Sustinvest',
+    p5a1:'Supported EHS data collection and environmental indicator verification',
+    p5a2:'Applied auditor perspective from ISO qualifications to verify data consistency',
+    p5a3:'Supported ESG IT platform development: defined requirements and proposed anomaly alert logic',
+    secSkill:'Core Competencies',
+    sk1h:'ESG Data Management',
+    sk1tags:['GHG Emissions Calculation (Scope 1,2,3)','3rd-Party Verification','ESG Assessment Response','Carbon Neutrality Reporting','LCA (SimaPro — exposure)'],
+    sk2h:'Global Regulatory Compliance',
+    sk2tags:['EcoVadis Response','CBAM Emission Calculation','RE100 · I-REC','CSRD Research','English Communication','Customer Audit Response'],
+    sk3h:'Qualifications & Tools',
+    sk3tags:['4 Environmental Engineer Licenses','GHG Management Engineer','ISO 9001/14001/45001 Auditor (Prov.)','Advanced Computer Skills Lv.1','MS Office (Excel)'],
+    secCert:'Certifications',
+    c1:'GHG Management Engineer', c2:'Air Quality Engineer', c3:'Water Quality Engineer', c4:'Soil Environment Engineer',
+    c5:'ISO 9001 Auditor (Prov.)', c6:'ISO 14001 Auditor (Prov.)', c7:'ISO 45001 Auditor (Prov.)', c8:'Advanced Computer Skills Lv.1',
+    secEdu:'Training',
+    eduTitle:'GHG Management Professional Training Program (Excellence Award)',
+    eduDesc:'Korea Environment Corporation · 600 hrs · Mar–Jul 2024 · ETS, international negotiations, GHG calculation & verification, reduction & adaptation practice',
+    footName:'Yu Jihye · 유지혜 · 柳智惠',
+    footMeta:'Yonsei University, Environmental Engineering · TOEIC Speaking AL (160)', footTag:'For Knet Co., Ltd.'
+  }
+};
+
+function setText(id,val,isHtml){var el=document.getElementById(id);if(!el)return;if(isHtml)el.innerHTML=val;else el.textContent=val;}
+
+function renderTags(containerId, items){
+  var el=document.getElementById(containerId);
+  if(!el)return;
+  el.innerHTML=items.map(function(t){return '<span class="tag">'+t+'</span>';}).join('');
+}
+
+function render(d){
+  setText('tag',d.tag);
+  setText('hero-name',d.heroName,true);
+  setText('hero-sub',d.heroSub);
+  setText('k1',d.k1); setText('k2',d.k2); setText('k3',d.k3); setText('k4',d.k4);
+  setText('sec-proj',d.secProj); setText('hint-txt',d.hint);
+  setText('lbl-sit1',d.lblSit); setText('lbl-res1',d.lblRes);
+  setText('lbl-sit2',d.lblSit); setText('lbl-res2',d.lblRes);
+  setText('lbl-sit3',d.lblSit); setText('lbl-res3',d.lblRes);
+  ['p1t','p1s','p1b','p1sit','p1res','p1a1','p1a2','p1a3','p1a4',
+   'p2t','p2s','p2b','p2sit','p2res','p2a1','p2a2','p2a3',
+   'p3t','p3s','p3b','p3sit','p3res','p3a1','p3a2','p3a3',
+   'p4t','p4s','p4b','p4l1','p4d1','p4l2','p4d2','p4a1','p4a2','p4a3',
+   'p5t','p5s','p5b','p5l1','p5d1','p5l2','p5d2','p5a1','p5a2','p5a3',
+   'sec-skill','sk1h','sk2h','sk3h',
+   'sec-cert','c1','c2','c3','c4','c5','c6','c7','c8',
+   'sec-edu','edu-title','edu-desc','foot-name','foot-meta','foot-tag'
+  ].forEach(function(id){
+    var key=id.replace(/-([a-z])/g,function(m,c){return c.toUpperCase();});
+    if(d[key]!==undefined)setText(id,d[key]);
+    else if(d[id.replace(/-/g,'')]!==undefined)setText(id,d[id.replace(/-/g,'')]);
+  });
+  renderTags('sk1-tags', d.sk1tags);
+  renderTags('sk2-tags', d.sk2tags);
+  renderTags('sk3-tags', d.sk3tags);
+}
+
+function setLang(l){
+  document.querySelectorAll('.lang-btn button').forEach(function(btn,i){
+    btn.className=(i===0&&l==='ko')||(i===1&&l==='en')?'on':'';
+  });
+  render(T[l]);
+}
+
+function toggle(card){
+  var isOpen=card.classList.contains('open');
+  document.querySelectorAll('.pcard').forEach(function(c){c.classList.remove('open');});
+  if(!isOpen)card.classList.add('open');
+}
+
+render(T['ko']);
+</script>
